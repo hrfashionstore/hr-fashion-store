@@ -8,11 +8,13 @@
     :root {
       --bg-dark: #0b0b0d;
       --bg-card: #151519;
+      --bg-input: #1e1e24;
       --gold: #d4af37;
       --gold-light: #f0d36a;
       --text-main: #f5f5f7;
       --text-muted: #a1a1aa;
       --border-gold: rgba(212, 175, 55, 0.35);
+      --success: #22c55e;
     }
 
     * {
@@ -29,9 +31,9 @@
     }
 
     header {
-      background: rgba(11, 11, 13, 0.95);
+      background: rgba(11, 11, 13, 0.96);
       border-bottom: 1px solid var(--border-gold);
-      padding: 16px 20px;
+      padding: 14px 18px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -41,44 +43,54 @@
     }
 
     .brand-logo {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       color: var(--gold);
       text-transform: uppercase;
     }
 
     .tagline-top {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
+    .badge-cod {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
     .hero {
-      padding: 56px 20px;
+      padding: 46px 18px;
       text-align: center;
-      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 65%);
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.18), transparent 65%);
       border-bottom: 1px solid var(--border-gold);
     }
 
     .hero h1 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       color: var(--gold-light);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .hero .tagline {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--gold);
       font-weight: 600;
-      margin-bottom: 14px;
-      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      letter-spacing: 0.7px;
     }
 
     .hero p {
       max-width: 560px;
-      margin: 0 auto 24px;
+      margin: 0 auto 20px;
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .btn-gold {
@@ -87,27 +99,66 @@
       color: #0b0b0d;
       font-weight: 700;
       text-decoration: none;
-      padding: 12px 24px;
+      border: none;
+      cursor: pointer;
+      padding: 11px 20px;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-order {
+      width: 100%;
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0b0b0d;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
     .section {
-      padding: 40px 20px;
+      padding: 36px 18px;
       max-width: 1100px;
       margin: 0 auto;
     }
 
     .section-title {
       text-align: center;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #0b0b0d;
+      font-weight: 700;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
 
@@ -115,34 +166,180 @@
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       border-radius: 12px;
-      padding: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .card h3 {
-      color: var(--gold-light);
-      font-size: 1.05rem;
+    .product-thumb {
+      height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(145deg, #1b1b21, #0f0f13);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 3px 9px;
+      border-radius: 999px;
       margin-bottom: 8px;
     }
 
-    .card p {
+    .thumb-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-body h3 {
+      color: var(--text-main);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card-body p {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+    }
+
+    .price-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .price {
-      margin-top: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+    }
+
+    .cod-tag {
+      font-size: 0.75rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* Order Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      color: var(--gold-light);
+      font-size: 1.1rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .selected-product-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .summary-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed var(--border-gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+
+    .order-success {
+      display: none;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid var(--success);
+      color: #dcfce7;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-top: 10px;
     }
 
     footer {
       text-align: center;
-      padding: 28px 20px;
+      padding: 26px 18px;
       border-top: 1px solid var(--border-gold);
       color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-top: 20px;
+      font-size: 0.84rem;
+      margin-top: 24px;
     }
   </style>
 </head>
@@ -152,62 +349,217 @@
       <div class="brand-logo">HR FASHION</div>
       <div class="tagline-top">Wear Your Style</div>
     </div>
-    <span style="color: var(--gold); font-size: 0.85rem; font-weight: 600;">BDT (৳)</span>
+    <div class="badge-cod">Cash on Delivery (৳)</div>
   </header>
 
   <section class="hero">
     <h1>HR FASHION</h1>
     <div class="tagline">Wear Your Style</div>
     <p>বাংলাদেশের পুরুষদের জন্য প্রিমিয়াম ফ্যাশন কালেকশন—টি-শার্ট, শার্ট, জিন্স ও প্যান্ট এবং শুজ ও এক্সেসরিজ। ক্যাশ অন ডেলিভারিতে সারাদেশে ডেলিভারি।</p>
-    <a href="#categories" class="btn-gold">কালেকশন দেখুন</a>
+    <a href="#products" class="btn-gold">প্রোডাক্ট ও অর্ডার দেখুন</a>
   </section>
 
-  <section id="categories" class="section">
-    <h2 class="section-title">প্রধান ক্যাটাগরি</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Men's T-Shirt</h3>
-        <p>কমফোর্টেবল ও স্টাইলিশ রেগুলার এবং ওভারসাইজড টি-শার্ট কালেকশন।</p>
-      </div>
-      <div class="card">
-        <h3>Shirts</h3>
-        <p>ক্যাজুয়াল ও ফরমাল অকেশনের জন্য প্রিমিয়াম শার্ট।</p>
-      </div>
-      <div class="card">
-        <h3>Jeans &amp; Pants</h3>
-        <p>টেকসই ও স্মার্ট ফিটিং জিন্স, চিনো এবং ট্রাউজার।</p>
-      </div>
-      <div class="card">
-        <h3>Shoes &amp; Accessories</h3>
-        <p>ট্রেন্ডি ফুটওয়্যার ও দৈনন্দিন স্টাইলের এক্সেসরিজ।</p>
-      </div>
+  <section id="products" class="section">
+    <h2 class="section-title">Men's Fashion Collection</h2>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('All', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('Men\'s T-Shirt', this)">Men's T-Shirt</button>
+      <button class="filter-btn" onclick="filterProducts('Shirts', this)">Shirts</button>
+      <button class="filter-btn" onclick="filterProducts('Jeans & Pants', this)">Jeans &amp; Pants</button>
+      <button class="filter-btn" onclick="filterProducts('Shoes & Accessories', this)">Shoes &amp; Accessories</button>
     </div>
+
+    <div id="productGrid" class="grid"></div>
   </section>
 
-  <section class="section">
-    <h2 class="section-title">ফিচার্ড কালেকশন</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Signature Black Polo</h3>
-        <p>প্রিমিয়াম নিট ফ্যাব্রিক, গোল্ড অ্যাকসেন্ট স্টাইল।</p>
-        <div class="price">৳ 850</div>
+  <!-- Cash on Delivery Order Modal -->
+  <div id="orderModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>ক্যাশ অন ডেলিভারি অর্ডার</h3>
+        <button class="close-btn" onclick="closeOrderModal()">&times;</button>
       </div>
-      <div class="card">
-        <h3>Urban Slim Denim</h3>
-        <p>আরামদায়ক স্ট্রেচ ডেনিম জিন্স, প্রতিদিনের ব্যবহারের উপযোগী।</p>
-        <div class="price">৳ 1,450</div>
-      </div>
-      <div class="card">
-        <h3>Classic Oxford Shirt</h3>
-        <p>শার্প লুক ও উন্নত সেলাইয়ের প্রিমিয়াম শার্ট।</p>
-        <div class="price">৳ 1,150</div>
-      </div>
+
+      <div id="selectedProductInfo" class="selected-product-box"></div>
+
+      <form id="codOrderForm" onsubmit="submitCodOrder(event)">
+        <div class="form-group">
+          <label for="customerName">আপনার নাম *</label>
+          <input type="text" id="customerName" required placeholder="যেমন: রাফি আহমেদ" />
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">মোবাইল নম্বর *</label>
+          <input type="tel" id="customerPhone" required placeholder="01XXXXXXXXX" />
+        </div>
+
+        <div class="form-group">
+          <label for="deliveryZone">ডেলিভারি এরিয়া *</label>
+          <select id="deliveryZone" onchange="updateTotalCalculation()">
+            <option value="70">ঢাকার ভেতরে (ডেলিভারি চার্জ ৳70)</option>
+            <option value="130">ঢাকার বাইরে সারাদেশ (ডেলিভারি চার্জ ৳130)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="customerAddress">সম্পূর্ণ ডেলিভারি ঠিকানা *</label>
+          <textarea id="customerAddress" rows="2" required placeholder="বাড়ি/রোড, থানা, জেলা"></textarea>
+        </div>
+
+        <div id="orderSummary" class="summary-box"></div>
+
+        <button type="submit" class="btn-order">অর্ডার কনফার্ম করুন (COD)</button>
+      </form>
+
+      <div id="orderSuccessBox" class="order-success"></div>
     </div>
-  </section>
+  </div>
 
   <footer>
     <p><strong>HR FASHION</strong> — Wear Your Style</p>
     <p>Men's Fashion Reselling Store • Bangladesh • Cash on Delivery</p>
   </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Signature Black Polo T-Shirt",
+        category: "Men's T-Shirt",
+        price: 850,
+        desc: "প্রিমিয়াম নিট ফ্যাব্রিক, গোল্ড অ্যাকসেন্ট স্টাইল ও আরামদায়ক ফিট।"
+      },
+      {
+        id: 2,
+        name: "Oversized Streetwear Tee",
+        category: "Men's T-Shirt",
+        price: 790,
+        desc: "হেভিওয়েট কটন ব্লেন্ড, মডার্ন ক্যাজুয়াল লুকের জন্য পারফেক্ট।"
+      },
+      {
+        id: 3,
+        name: "Classic Oxford Formal Shirt",
+        category: "Shirts",
+        price: 1150,
+        desc: "শার্প কলার ও উন্নত সেলাইয়ের প্রিমিয়াম শার্ট।"
+      },
+      {
+        id: 4,
+        name: "Urban Slim Stretch Denim",
+        category: "Jeans & Pants",
+        price: 1450,
+        desc: "টেকসই ডেনিম জিন্স, প্রতিদিনের ব্যবহারের উপযোগী স্মার্ট ফিট।"
+      },
+      {
+        id: 5,
+        name: "Executive Chino Trouser",
+        category: "Jeans & Pants",
+        price: 1290,
+        desc: "স্মুথ ফেব্রিক ও কমফোর্টেবল ফিটিং চিনো প্যান্ট।"
+      },
+      {
+        id: 6,
+        name: "Gold Trim Casual Sneaker & Belt Set",
+        category: "Shoes & Accessories",
+        price: 1890,
+        desc: "স্টাইলিশ লো-টপ স্নিকার ও প্রিমিয়াম লেদার বেল্ট কম্বো।"
+      }
+    ];
+
+    let currentProduct = null;
+
+    function renderProducts(category = "All") {
+      const grid = document.getElementById("productGrid");
+      const filtered = category === "All"
+        ? products
+        : products.filter(p => p.category === category);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div>
+            <div class="product-thumb">
+              <span class="cat-tag">${item.category}</span>
+              <div class="thumb-label">${item.name}</div>
+            </div>
+            <div class="card-body">
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+              <div class="price-row">
+                <span class="price">৳ ${item.price.toLocaleString()}</span>
+                <span class="cod-tag">COD Available</span>
+              </div>
+              <button class="btn-order" onclick="openOrderModal(${item.id})">অর্ডার করুন</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterProducts(category, btnEl) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderProducts(category);
+    }
+
+    function openOrderModal(productId) {
+      currentProduct = products.find(p => p.id === productId);
+      if (!currentProduct) return;
+
+      document.getElementById("codOrderForm").style.display = "block";
+      document.getElementById("codOrderForm").reset();
+      document.getElementById("orderSuccessBox").style.display = "none";
+
+      document.getElementById("selectedProductInfo").innerHTML = `
+        <strong>প্রোডাক্ট:</strong> ${currentProduct.name}<br/>
+        <strong>ক্যাটাগরি:</strong> ${currentProduct.category} — <strong>৳ ${currentProduct.price.toLocaleString()}</strong>
+      `;
+
+      updateTotalCalculation();
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function closeOrderModal() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function updateTotalCalculation() {
+      if (!currentProduct) return;
+      const deliveryCharge = Number(document.getElementById("deliveryZone").value || 70);
+      const grandTotal = currentProduct.price + deliveryCharge;
+
+      document.getElementById("orderSummary").innerHTML = `
+        প্রোডাক্ট মূল্য: <strong>৳ ${currentProduct.price.toLocaleString()}</strong><br/>
+        ডেলিভারি চার্জ: <strong>৳ ${deliveryCharge.toLocaleString()}</strong><br/>
+        সর্বমোট পরিশোধযোগ্য (COD): <strong style="color: var(--gold-light);">৳ ${grandTotal.toLocaleString()}</strong>
+      `;
+    }
+
+    function submitCodOrder(event) {
+      event.preventDefault();
+      if (!currentProduct) return;
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const deliveryCharge = Number(document.getElementById("deliveryZone").value || 70);
+      const grandTotal = currentProduct.price + deliveryCharge;
+      const orderId = "HRF-" + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById("codOrderForm").style.display = "none";
+      const successBox = document.getElementById("orderSuccessBox");
+      successBox.style.display = "block";
+      successBox.innerHTML = `
+        <strong>অর্ডার রিকোয়েস্ট গ্রহণ করা হয়েছে!</strong><br/>
+        অর্ডার আইডি: <strong>${orderId}</strong><br/>
+        কাস্টমার: ${name} (${phone})<br/>
+        প্রোডাক্ট: ${currentProduct.name}<br/>
+        মোট বিল (COD): <strong>৳ ${grandTotal.toLocaleString()}</strong><br/>
+        ঠিকানা: ${address}
+      `;
+    }
+
+    renderProducts("All");
+  </script>
 </body>
-  </html>
+                                                        </html>
