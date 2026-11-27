@@ -175,13 +175,13 @@
     .product-img-wrap {
       position: relative;
       width: 100%;
-      height: 210px;
+      height: 220px;
       background: #101014;
       border-bottom: 1px solid var(--border-gold);
       overflow: hidden;
     }
 
-    .product-img-wrap img {
+    .product-img-wrap img.product-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -200,6 +200,7 @@
       background: linear-gradient(135deg, var(--gold), var(--gold-light));
       padding: 3px 9px;
       border-radius: 999px;
+      z-index: 2;
     }
 
     .card-body {
@@ -236,7 +237,6 @@
       font-weight: 600;
     }
 
-    /* Order Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -374,7 +374,6 @@
     <div id="productGrid" class="grid"></div>
   </section>
 
-  <!-- Cash on Delivery Order Modal -->
   <div id="orderModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
@@ -423,13 +422,64 @@
   </footer>
 
   <script>
+    function createProductGraphic(title, subtext, accentColor, garmentType) {
+      let art = "";
+      if (garmentType === "polo") {
+        art = `
+          <path d="M235 85 L275 68 L325 68 L365 85 L405 130 L372 158 L350 132 L350 285 L250 285 L250 132 L228 158 L195 130 Z" fill="#1f1f27" stroke="${accentColor}" stroke-width="4"/>
+          <path d="M278 68 L300 108 L322 68" fill="none" stroke="${accentColor}" stroke-width="3.5"/>
+          <line x1="300" y1="108" x2="300" y2="148" stroke="${accentColor}" stroke-width="2.5"/>
+        `;
+      } else if (garmentType === "tee") {
+        art = `
+          <path d="M225 88 L272 68 L328 68 L375 88 L412 135 L376 162 L352 134 L352 285 L248 285 L248 134 L224 162 L188 135 Z" fill="#23232c" stroke="${accentColor}" stroke-width="4"/>
+          <path d="M274 68 Q300 96 326 68" fill="none" stroke="${accentColor}" stroke-width="3.5"/>
+        `;
+      } else if (garmentType === "shirt") {
+        art = `
+          <path d="M232 82 L278 66 L322 66 L368 82 L404 132 L370 156 L350 128 L350 288 L250 288 L250 128 L230 156 L196 132 Z" fill="#252630" stroke="${accentColor}" stroke-width="4"/>
+          <polygon points="278,66 300,104 282,118" fill="${accentColor}" opacity="0.85"/>
+          <polygon points="322,66 300,104 318,118" fill="${accentColor}" opacity="0.85"/>
+          <line x1="300" y1="104" x2="300" y2="288" stroke="${accentColor}" stroke-width="2" stroke-dasharray="6,6"/>
+        `;
+      } else if (garmentType === "jeans") {
+        art = `
+          <path d="M242 66 L358 66 L372 292 L314 292 L300 158 L286 292 L228 292 Z" fill="#1d2433" stroke="${accentColor}" stroke-width="4"/>
+          <line x1="242" y1="92" x2="358" y2="92" stroke="${accentColor}" stroke-width="3"/>
+          <line x1="300" y1="92" x2="300" y2="158" stroke="${accentColor}" stroke-width="2.5"/>
+        `;
+      } else {
+        art = `
+          <path d="M185 245 L220 185 L268 195 L312 155 L368 188 L415 215 L415 258 L185 258 Z" fill="#242228" stroke="${accentColor}" stroke-width="4"/>
+          <rect x="182" y="254" width="236" height="16" rx="6" fill="${accentColor}"/>
+          <line x1="295" y1="175" x2="312" y2="202" stroke="${accentColor}" stroke-width="3"/>
+          <line x1="316" y1="168" x2="334" y2="195" stroke="${accentColor}" stroke-width="3"/>
+        `;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="42%" r="60%">
+            <stop offset="0%" stop-color="${accentColor}" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#0f0f13" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="600" height="360" fill="url(#glow)"/>
+        ${art}
+        <text x="300" y="324" dominant-baseline="middle" text-anchor="middle" fill="#f5f5f7" font-family="system-ui, sans-serif" font-size="20" font-weight="700">${title}</text>
+        <text x="300" y="346" dominant-baseline="middle" text-anchor="middle" fill="${accentColor}" font-family="system-ui, sans-serif" font-size="13" font-weight="600">${subtext}</text>
+      </svg>`;
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
     const products = [
       {
         id: 1,
         name: "Signature Black Polo T-Shirt",
         category: "Men's T-Shirt",
         price: 850,
-        img: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
+        img: createProductGraphic("Signature Black Polo", "HR FASHION • Premium Knit", "#d4af37", "polo"),
         desc: "প্রিমিয়াম নিট ফ্যাব্রিক, গোল্ড অ্যাকসেন্ট স্টাইল ও আরামদায়ক ফিট।"
       },
       {
@@ -437,7 +487,7 @@
         name: "Oversized Streetwear Tee",
         category: "Men's T-Shirt",
         price: 790,
-        img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        img: createProductGraphic("Oversized Streetwear Tee", "HR FASHION • Heavy Cotton", "#f0d36a", "tee"),
         desc: "হেভিওয়েট কটন ব্লেন্ড, মডার্ন ক্যাজুয়াল লুকের জন্য পারফেক্ট।"
       },
       {
@@ -445,7 +495,7 @@
         name: "Classic Oxford Formal Shirt",
         category: "Shirts",
         price: 1150,
-        img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+        img: createProductGraphic("Classic Oxford Shirt", "HR FASHION • Smart Formal", "#d4af37", "shirt"),
         desc: "শার্প কলার ও উন্নত সেলাইয়ের প্রিমিয়াম শার্ট।"
       },
       {
@@ -453,7 +503,7 @@
         name: "Urban Slim Stretch Denim",
         category: "Jeans & Pants",
         price: 1450,
-        img: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
+        img: createProductGraphic("Urban Slim Denim", "HR FASHION • Stretch Fit", "#f0d36a", "jeans"),
         desc: "টেকসই ডেনিম জিন্স, প্রতিদিনের ব্যবহারের উপযোগী স্মার্ট ফিট।"
       },
       {
@@ -461,7 +511,7 @@
         name: "Executive Chino Trouser",
         category: "Jeans & Pants",
         price: 1290,
-        img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80",
+        img: createProductGraphic("Executive Chino Pant", "HR FASHION • Daily Comfort", "#d4af37", "jeans"),
         desc: "স্মুথ ফেব্রিক ও কমফোর্টেবল ফিটিং চিনো প্যান্ট।"
       },
       {
@@ -469,22 +519,12 @@
         name: "Gold Trim Casual Sneaker & Belt Set",
         category: "Shoes & Accessories",
         price: 1890,
-        img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        img: createProductGraphic("Casual Sneaker & Belt", "HR FASHION • Gold Edition", "#f0d36a", "shoe"),
         desc: "স্টাইলিশ লো-টপ স্নিকার ও প্রিমিয়াম লেদার বেল্ট কম্বো।"
       }
     ];
 
     let currentProduct = null;
-
-    function handleImageError(imgEl, fallbackText) {
-      imgEl.onerror = null;
-      imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
-          <rect width="600" height="400" fill="#18181d"/>
-          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#d4af37" font-family="sans-serif" font-size="22" font-weight="bold">${fallbackText}</text>
-        </svg>`
-      );
-    }
 
     function renderProducts(category = "All") {
       const grid = document.getElementById("productGrid");
@@ -496,8 +536,8 @@
         <div class="card">
           <div>
             <div class="product-img-wrap">
-              <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="handleImageError(this, '${item.name.replace(/'/g, '')}')" />
               <span class="cat-badge-overlay">${item.category}</span>
+              <img class="product-photo" src="${item.img}" alt="${item.name}" />
             </div>
             <div class="card-body">
               <h3>${item.name}</h3>
@@ -579,4 +619,4 @@
     renderProducts("All");
   </script>
 </body>
-  </html>
+                                                                                                                </html>
